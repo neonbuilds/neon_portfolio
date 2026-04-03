@@ -1,0 +1,96 @@
+---
+// NovaRoyalsDiagram.astro — Nonprofit donation portal architecture
+---
+
+<div class="font-mono text-sm space-y-4">
+
+  <!-- ── Page Structure ────────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Static Site — Pages</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      {[
+        'Home', 'About', 'Events',
+        'League', 'Store', 'Donate',
+        'Contact', 'Get Involved', 'News',
+      ].map((page) => (
+        <div class="bg-base-700 border border-base-600 rounded-lg p-2 text-center">
+          <p class="text-text-primary text-xs">{page}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">Static HTML</span>
+      <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">CSS</span>
+      <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">Vanilla JS</span>
+    </div>
+  </div>
+
+  <!-- ── Arrow ──────────────────────────────────────────────── -->
+  <div class="flex items-center gap-3 px-4">
+    <div class="flex-1 border-t border-accent-400/20"></div>
+    <span class="text-accent-400/50 text-xs">Donate page triggers payment</span>
+    <div class="flex-1 border-t border-accent-400/20"></div>
+  </div>
+
+  <!-- ── Payment Flow ───────────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Stripe Payment Flow</p>
+    <div class="flex flex-wrap gap-3 items-center">
+
+      <!-- Donation amounts -->
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 min-w-[140px]">
+        <p class="text-text-primary text-xs mb-2">Donation Amounts</p>
+        <div class="flex flex-wrap gap-1">
+          {['$25', '$50', '$100', '$250'].map((amt) => (
+            <span class="bg-base-700 border border-accent-400/40 rounded px-2 py-0.5 text-xs text-accent-400">{amt}</span>
+          ))}
+          <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">Custom</span>
+        </div>
+      </div>
+
+      <span class="text-accent-400/60">→</span>
+
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[140px]">
+        <p class="text-text-primary text-sm">Stripe Checkout</p>
+        <p class="text-text-muted text-xs mt-1">Session creation</p>
+      </div>
+
+      <span class="text-accent-400/60">→</span>
+
+      <div class="flex flex-col gap-2">
+        <div class="bg-base-700 border border-base-600 rounded-lg p-2 text-center min-w-[120px]">
+          <p class="text-text-primary text-xs">Success Page</p>
+          <p class="text-text-muted text-xs">Confirmation</p>
+        </div>
+        <div class="bg-base-700 border border-base-600 rounded-lg p-2 text-center min-w-[120px]">
+          <p class="text-text-primary text-xs">Cancel Page</p>
+          <p class="text-text-muted text-xs">Back to donate</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Hosting ────────────────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Hosting — Vercel</p>
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[120px]">
+        <p class="text-text-primary text-sm">Vercel CDN</p>
+        <p class="text-text-muted text-xs mt-1">Global edge</p>
+      </div>
+      <span class="text-accent-400/60">+</span>
+      <div class="flex flex-wrap gap-2">
+        {[
+          'Content-Security-Policy',
+          'X-Frame-Options',
+          'X-Content-Type-Options',
+          'Referrer-Policy',
+        ].map((header) => (
+          <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">{header}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+</div>

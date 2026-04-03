@@ -1,0 +1,94 @@
+---
+// RealEstateDiagram.astro — Property search platform architecture
+---
+
+<div class="font-mono text-sm space-y-4">
+
+  <!-- ── Frontend Pages ────────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Frontend (React + Vite)</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      {[
+        ['Property Search', 'Keyword + location'],
+        ['Advanced Filters', 'Price · beds · type'],
+        ['Property Detail', 'Full listing view'],
+        ['Image Gallery', 'Photo carousel'],
+      ].map(([page, desc]) => (
+        <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center">
+          <p class="text-text-primary text-xs">{page}</p>
+          <p class="text-text-muted text-xs mt-1">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ── Arrow ──────────────────────────────────────────────── -->
+  <div class="flex justify-center text-accent-400/50 text-xl select-none" aria-hidden="true">
+    <span>↓</span>
+  </div>
+
+  <!-- ── API Integration Layer ──────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">API Integration Layer</p>
+    <div class="flex flex-wrap gap-3 items-center">
+
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">RapidAPI</p>
+        <p class="text-text-muted text-xs mt-1">Gateway · auth</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[160px]">
+        <p class="text-text-primary text-sm">Realty-in-US API</p>
+        <p class="text-text-muted text-xs mt-1">9+ endpoints</p>
+      </div>
+      <span class="text-accent-400/60">+</span>
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[140px]">
+        <p class="text-text-primary text-sm">Mock Fallback</p>
+        <p class="text-text-muted text-xs mt-1">Dev / rate limit</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Arrow ──────────────────────────────────────────────── -->
+  <div class="flex justify-center text-accent-400/50 text-xl select-none" aria-hidden="true">
+    <span>↓</span>
+  </div>
+
+  <!-- ── Data returned ──────────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">API Endpoints + Data</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+      <div>
+        <p class="text-text-muted text-xs mb-2">Endpoints</p>
+        <div class="space-y-1">
+          {[
+            'Property search (list)',
+            'Property detail',
+            'Autocomplete / suggest',
+            'Agent listings',
+            'Similar properties',
+          ].map((ep) => (
+            <div class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">{ep}</div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="text-text-muted text-xs mb-2">Data Fields</p>
+        <div class="flex flex-wrap gap-1">
+          {[
+            'Price', 'Address', 'Beds', 'Baths',
+            'Sq ft', 'Photos', 'Agent info',
+            'Days on market', 'Coordinates',
+          ].map((field) => (
+            <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">{field}</span>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

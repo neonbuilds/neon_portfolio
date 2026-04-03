@@ -1,0 +1,31 @@
+---
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import A1BrowsDiagram from '../../components/diagrams/A1BrowsDiagram.astro';
+import NovaRoyalsDiagram from '../../components/diagrams/NovaRoyalsDiagram.astro';
+import RealEstateDiagram from '../../components/diagrams/RealEstateDiagram.astro';
+import { getProjectBySlug } from '../../data/projects';
+
+const project = getProjectBySlug('web-applications')!;
+---
+
+<ProjectCaseStudy project={project}>
+  <div slot="diagram" class="space-y-12">
+    <!-- A1Brows -->
+    <div>
+      <h3 class="text-lg font-semibold text-accent-400 mb-4">A1Brows — Beauty Salon Booking Portal</h3>
+      <A1BrowsDiagram />
+    </div>
+
+    <!-- Nova Royals -->
+    <div>
+      <h3 class="text-lg font-semibold text-accent-400 mb-4">Nova Royals — Nonprofit Donation Portal</h3>
+      <NovaRoyalsDiagram />
+    </div>
+
+    <!-- Real Estate -->
+    <div>
+      <h3 class="text-lg font-semibold text-accent-400 mb-4">Real Estate Property Search</h3>
+      <RealEstateDiagram />
+    </div>
+  </div>
+</ProjectCaseStudy>

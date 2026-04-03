@@ -1,0 +1,11 @@
+---
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import NutriScanDiagram from '../../components/diagrams/NutriScanDiagram.astro';
+import { getProjectBySlug } from '../../data/projects';
+
+const project = getProjectBySlug('nutriscan')!;
+---
+
+<ProjectCaseStudy project={project}>
+  <NutriScanDiagram slot="diagram" />
+</ProjectCaseStudy>

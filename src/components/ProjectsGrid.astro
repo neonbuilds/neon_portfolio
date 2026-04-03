@@ -1,0 +1,33 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+const sorted = [...projects].sort((a, b) => a.order - b.order);
+
+function flatStack(p: typeof projects[0]): string[] {
+  return [
+    ...p.techStack.frontend.slice(0, 2),
+    ...p.techStack.backend.slice(0, 1),
+    ...p.techStack.ai.slice(0, 1),
+  ];
+}
+---
+
+<section id="projects" class="py-24">
+  <div class="section-container">
+    <!-- Section heading -->
+    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">Projects</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-16">What I've Built</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {sorted.map((project) => (
+        <ProjectCard
+          slug={project.slug}
+          name={project.name}
+          shortDescription={project.shortDescription}
+          techStack={flatStack(project)}
+        />
+      ))}
+    </div>
+  </div>
+</section>

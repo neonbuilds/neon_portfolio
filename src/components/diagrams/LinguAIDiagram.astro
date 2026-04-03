@@ -1,0 +1,114 @@
+---
+// LinguAIDiagram.astro — AI language learning platform architecture
+---
+
+<div class="font-mono text-sm space-y-4">
+
+  <!-- ── Top row: 3 columns ────────────────────────────────── -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+    <!-- Frontend -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Frontend (React)</p>
+      <div class="space-y-2">
+        {[
+          ['Conversation UI', 'Real-time chat'],
+          ['Vocabulary Review', 'SM-2 flashcards'],
+          ['Dashboard', 'Progress tracking'],
+          ['Learning Plans', 'AI-generated'],
+        ].map(([page, desc]) => (
+          <div class="bg-base-700 border border-base-600 rounded-lg p-2">
+            <p class="text-text-primary text-xs">{page}</p>
+            <p class="text-text-muted text-xs">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-3 flex flex-wrap gap-1">
+        <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">Web Speech API</span>
+        <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">10 languages</span>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">API Layer (Express)</p>
+      <div class="space-y-2">
+        {[
+          ['18 Endpoints', 'REST API'],
+          ['Auth Routes', 'Replit OIDC'],
+          ['Vocab Routes', 'SM-2 scheduling'],
+          ['Learning Routes', 'Plan generation'],
+          ['Translation', 'Language detect'],
+        ].map(([name, desc]) => (
+          <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-2">
+            <p class="text-text-primary text-xs">{name}</p>
+            <p class="text-text-muted text-xs">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">AI Layer (OpenAI)</p>
+      <div class="space-y-2">
+        {[
+          ['GPT-4o', 'Conversation tutor'],
+          ['SSE Streaming', 'Real-time tokens'],
+          ['Learning Plans', 'Personalized paths'],
+          ['Translation', 'Multi-language'],
+          ['Feedback', 'Grammar correction'],
+        ].map(([name, desc]) => (
+          <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-2">
+            <p class="text-text-primary text-xs">{name}</p>
+            <p class="text-text-muted text-xs">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Arrows ─────────────────────────────────────────────── -->
+  <div class="flex justify-around px-8 text-accent-400/50 text-xl select-none" aria-hidden="true">
+    <span>↕</span>
+    <span>↕</span>
+    <span>↕</span>
+  </div>
+
+  <!-- ── Bottom row: Database + Auth ───────────────────────── -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+    <!-- Database -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Database (PostgreSQL · Drizzle ORM)</p>
+      <div class="flex flex-wrap gap-2 mb-3">
+        {['Users', 'Conversations', 'Messages', 'Vocabulary', 'Learning Plans'].map((table) => (
+          <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">{table}</span>
+        ))}
+      </div>
+      <div class="bg-base-700 border border-base-600 rounded-lg p-2">
+        <p class="text-text-primary text-xs">SM-2 Algorithm</p>
+        <p class="text-text-muted text-xs">Spaced repetition scheduling</p>
+      </div>
+    </div>
+
+    <!-- Auth + Session -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Auth + Session</p>
+      <div class="flex flex-wrap gap-2 items-center">
+        <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center flex-1">
+          <p class="text-text-primary text-sm">Replit OIDC</p>
+          <p class="text-text-muted text-xs mt-1">OAuth provider</p>
+        </div>
+        <span class="text-accent-400/60">→</span>
+        <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center flex-1">
+          <p class="text-text-primary text-sm">Session Store</p>
+          <p class="text-text-muted text-xs mt-1">PostgreSQL-backed</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

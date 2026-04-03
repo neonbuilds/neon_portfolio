@@ -1,0 +1,11 @@
+---
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import ChatPlatformDiagram from '../../components/diagrams/ChatPlatformDiagram.astro';
+import { getProjectBySlug } from '../../data/projects';
+
+const project = getProjectBySlug('chat-platform')!;
+---
+
+<ProjectCaseStudy project={project}>
+  <ChatPlatformDiagram slot="diagram" />
+</ProjectCaseStudy>

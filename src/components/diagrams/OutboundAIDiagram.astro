@@ -1,0 +1,125 @@
+---
+// OutboundAIDiagram.astro — Multi-agent email outreach system architecture
+---
+
+<div class="font-mono text-sm space-y-6">
+
+  <!-- Layer labels legend -->
+  <div class="flex flex-wrap gap-4 mb-2">
+    <span class="text-accent-400 text-xs uppercase tracking-wider font-medium">Frontend</span>
+    <span class="text-text-subtle text-xs">·</span>
+    <span class="text-accent-400 text-xs uppercase tracking-wider font-medium">API + Agents</span>
+    <span class="text-text-subtle text-xs">·</span>
+    <span class="text-accent-400 text-xs uppercase tracking-wider font-medium">Infrastructure</span>
+  </div>
+
+  <!-- ── Layer 1: Frontend ──────────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Frontend — Dashboard UI</p>
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[140px]">
+        <p class="text-text-primary text-sm">Dashboard UI</p>
+        <p class="text-text-muted text-xs mt-1">Campaign mgmt</p>
+      </div>
+      <span class="text-accent-400/60 text-lg">↔</span>
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[140px]">
+        <p class="text-text-primary text-sm">17 API Endpoints</p>
+        <p class="text-text-muted text-xs mt-1">REST interface</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Layer 2: API + Agents ──────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">API + Agents — Orchestration</p>
+
+    <!-- Top flow: creation path -->
+    <div class="flex flex-wrap gap-2 items-center mb-4">
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">Campaign Creation</p>
+        <p class="text-text-muted text-xs mt-1">Prospect upload</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[160px]">
+        <p class="text-text-primary text-sm">Research Agent</p>
+        <p class="text-text-muted text-xs mt-1">Claude API</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[160px]">
+        <p class="text-text-primary text-sm">Writer Agent</p>
+        <p class="text-text-muted text-xs mt-1">Claude API</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">Email Sending</p>
+        <p class="text-text-muted text-xs mt-1">OAuth delivery</p>
+      </div>
+    </div>
+
+    <!-- Bottom flow: reply path -->
+    <div class="flex flex-wrap gap-2 items-center">
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">Reply Polling</p>
+        <p class="text-text-muted text-xs mt-1">Inbox monitor</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[180px]">
+        <p class="text-text-primary text-sm">Reply Classifier</p>
+        <p class="text-text-muted text-xs mt-1">Claude API</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[140px]">
+        <p class="text-text-primary text-sm">Classifications</p>
+        <p class="text-text-muted text-xs mt-1">Interested / Not / OOO</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Layer 3: Infrastructure ────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Infrastructure — Workers + Database</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+      <!-- BullMQ Workers -->
+      <div>
+        <p class="text-text-muted text-xs uppercase tracking-wider mb-2">BullMQ Workers</p>
+        <div class="space-y-2">
+          {[
+            ['Research Worker', 'Research Agent'],
+            ['Writing Worker', 'Writer Agent'],
+            ['Send Worker', 'Gmail / Outlook OAuth'],
+            ['Bounce Handler', 'Delivery tracking'],
+            ['Scheduler', 'Sequence timing'],
+            ['Reply Poller', 'Gmail / Outlook'],
+            ['Reply Classifier', 'Classification Agent'],
+          ].map(([worker, target]) => (
+            <div class="flex items-center gap-2">
+              <div class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-primary whitespace-nowrap">{worker}</div>
+              <span class="text-accent-400/50 text-xs">→</span>
+              <div class="text-text-muted text-xs">{target}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div>
+        <p class="text-text-muted text-xs uppercase tracking-wider mb-2">Database (Prisma / PostgreSQL)</p>
+        <div class="flex flex-wrap gap-2">
+          {['Campaigns', 'Prospects', 'Emails', 'Classifications', 'Users', 'Sequences'].map((table) => (
+            <span class="bg-base-700 border border-base-600 rounded px-2 py-1 text-xs text-text-muted">{table}</span>
+          ))}
+        </div>
+        <div class="mt-4">
+          <p class="text-text-muted text-xs uppercase tracking-wider mb-2">OAuth Integrations</p>
+          <div class="flex gap-2 flex-wrap">
+            <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded px-3 py-1.5 text-xs text-text-primary">Gmail OAuth</div>
+            <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded px-3 py-1.5 text-xs text-text-primary">Outlook OAuth</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,11 @@
+---
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import LinguAIDiagram from '../../components/diagrams/LinguAIDiagram.astro';
+import { getProjectBySlug } from '../../data/projects';
+
+const project = getProjectBySlug('linguai')!;
+---
+
+<ProjectCaseStudy project={project}>
+  <LinguAIDiagram slot="diagram" />
+</ProjectCaseStudy>

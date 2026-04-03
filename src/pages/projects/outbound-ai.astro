@@ -1,0 +1,11 @@
+---
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import OutboundAIDiagram from '../../components/diagrams/OutboundAIDiagram.astro';
+import { getProjectBySlug } from '../../data/projects';
+
+const project = getProjectBySlug('outbound-ai')!;
+---
+
+<ProjectCaseStudy project={project}>
+  <OutboundAIDiagram slot="diagram" />
+</ProjectCaseStudy>

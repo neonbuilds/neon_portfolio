@@ -1,0 +1,105 @@
+<!-- NutriScan Architecture Diagram -->
+<div class="space-y-8 text-sm">
+
+  <!-- Scan Pipeline -->
+  <div>
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-4">Menu Scan Pipeline</p>
+    <div class="flex flex-col md:flex-row items-stretch gap-3">
+      <div class="flex-1 bg-base-700 border border-base-600 rounded-lg p-4 text-center">
+        <p class="text-text-primary font-medium">Camera Capture</p>
+        <p class="text-text-subtle text-xs mt-1">Expo Camera → compress → base64</p>
+      </div>
+      <div class="hidden md:flex items-center text-accent-400/50">→</div>
+      <div class="flex-1 bg-base-700 border border-accent-400/50 rounded-lg p-4 text-center bg-accent-400/5">
+        <p class="text-text-primary font-medium">Google Cloud Vision</p>
+        <p class="text-text-subtle text-xs mt-1">OCR text extraction</p>
+      </div>
+      <div class="hidden md:flex items-center text-accent-400/50">→</div>
+      <div class="flex-1 bg-base-700 border border-accent-400/50 rounded-lg p-4 text-center bg-accent-400/5">
+        <p class="text-text-primary font-medium">Claude Haiku 4.5</p>
+        <p class="text-text-subtle text-xs mt-1">Parse menu items from OCR</p>
+      </div>
+      <div class="hidden md:flex items-center text-accent-400/50">→</div>
+      <div class="flex-1 bg-base-700 border border-accent-400/50 rounded-lg p-4 text-center bg-accent-400/5">
+        <p class="text-text-primary font-medium">Nutritionix API</p>
+        <p class="text-text-subtle text-xs mt-1">Verified nutrition data</p>
+      </div>
+      <div class="hidden md:flex items-center text-accent-400/50">→</div>
+      <div class="flex-1 bg-base-700 border border-base-600 rounded-lg p-4 text-center">
+        <p class="text-text-primary font-medium">Results</p>
+        <p class="text-text-subtle text-xs mt-1">Calories, macros, allergens</p>
+      </div>
+    </div>
+    <p class="text-text-subtle text-xs mt-2 text-center">Fallback: If Nutritionix has no match → Claude estimates nutrition</p>
+  </div>
+
+  <!-- App Architecture -->
+  <div>
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-4">Application Architecture</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <!-- Mobile App -->
+      <div class="bg-base-700 border border-base-600 rounded-lg p-4">
+        <p class="text-accent-400 text-xs uppercase tracking-wider mb-3">React Native (Expo)</p>
+        <div class="space-y-2">
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Camera Screen — scan menus</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Results Screen — nutrition cards</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Restaurant Search — Google Places</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Menu Browser — cached items</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Daily Summary — macro tracking</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Scan History — past scans</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Settings — profile & subscription</div>
+        </div>
+      </div>
+
+      <!-- Supabase Backend -->
+      <div class="bg-base-700 border border-accent-400/50 rounded-lg p-4 bg-accent-400/5">
+        <p class="text-accent-400 text-xs uppercase tracking-wider mb-3">Supabase Edge Functions</p>
+        <div class="space-y-2">
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">scan-menu — OCR + nutrition pipeline</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">search-restaurants — Google Places</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">restaurant-menu — menu fetching</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">check-subscription — tier verification</div>
+        </div>
+        <p class="text-accent-400 text-xs uppercase tracking-wider mt-4 mb-3">External APIs</p>
+        <div class="space-y-2">
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Google Cloud Vision — OCR</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Claude Haiku — AI parsing/estimation</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Nutritionix — verified nutrition</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">Google Places — restaurant data</div>
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div class="bg-base-700 border border-base-600 rounded-lg p-4">
+        <p class="text-accent-400 text-xs uppercase tracking-wider mb-3">PostgreSQL (8 Tables)</p>
+        <div class="space-y-2">
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">users — profiles & goals</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">scans — menu photo records</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">scan_items — extracted items + macros</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">restaurants — Google Places data</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">restaurant_menu_items — cached menus</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">meal_log — daily meal tracking</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">user_subscriptions — RevenueCat sync</div>
+          <div class="bg-base-800 rounded px-3 py-1.5 text-text-muted text-xs">favorites — bookmarked items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscription Tiers -->
+  <div>
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-4">Subscription Model (RevenueCat)</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-base-700 border border-base-600 rounded-lg p-4">
+        <p class="text-text-primary font-medium">Free Tier</p>
+        <p class="text-text-subtle text-xs mt-1">3 scans/day &middot; Calories only &middot; Basic search</p>
+      </div>
+      <div class="bg-base-700 border border-accent-400/50 rounded-lg p-4 bg-accent-400/5">
+        <p class="text-text-primary font-medium">Premium Tier</p>
+        <p class="text-text-subtle text-xs mt-1">Unlimited scans &middot; Full macros &middot; Allergen warnings &middot; Favorites</p>
+      </div>
+    </div>
+  </div>
+
+</div>

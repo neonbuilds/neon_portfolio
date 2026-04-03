@@ -1,0 +1,103 @@
+---
+const { isProjectPage = false } = Astro.props;
+
+// Ensure BASE_URL has a trailing slash for safe concatenation
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Home href without trailing slash for cleanliness
+const homeHref = base.replace(/\/$/, '') || '/';
+
+const navItems = [
+  { label: 'About', href: `${base}#about` },
+  { label: 'Experience', href: `${base}#experience` },
+  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Skills', href: `${base}#skills` },
+  { label: 'Contact', href: `${base}#contact` },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-base-900/80 backdrop-blur-sm border-b border-base-600/30">
+  <nav class="section-container flex items-center justify-between h-16">
+    <!-- Logo / Back link -->
+    {isProjectPage ? (
+      <a
+        href={homeHref}
+        class="flex items-center gap-2 text-text-muted hover:text-text-primary transition-colors duration-200 text-sm font-mono"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Home
+      </a>
+    ) : (
+      <a
+        href={homeHref}
+        class="font-mono text-accent-400 font-medium text-lg hover:text-accent-300 transition-colors duration-200"
+      >
+        NS
+      </a>
+    )}
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="text-text-muted hover:text-text-primary transition-colors duration-200 text-sm font-sans"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="mobile-menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2 text-text-muted hover:text-text-primary transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span class="hamburger-line block w-5 h-0.5 bg-current transition-all duration-200"></span>
+      <span class="hamburger-line block w-5 h-0.5 bg-current transition-all duration-200"></span>
+      <span class="hamburger-line block w-5 h-0.5 bg-current transition-all duration-200"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-base-900/95 backdrop-blur-sm border-t border-base-600/30"
+  >
+    <ul class="section-container py-4 flex flex-col gap-4">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block text-text-muted hover:text-text-primary transition-colors duration-200 text-sm font-sans py-1"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close menu on nav link click
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

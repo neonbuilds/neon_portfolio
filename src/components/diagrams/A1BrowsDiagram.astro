@@ -1,0 +1,93 @@
+---
+// A1BrowsDiagram.astro — Beauty salon booking portal architecture
+---
+
+<div class="font-mono text-sm space-y-4">
+
+  <!-- ── Top: Frontend → API → DB ──────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-4">Core Stack</p>
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">React Frontend</p>
+        <p class="text-text-muted text-xs mt-1">Vite · SPA</p>
+      </div>
+      <span class="text-accent-400/60 text-lg">↔</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">Express API</p>
+        <p class="text-text-muted text-xs mt-1">Node.js · REST</p>
+      </div>
+      <span class="text-accent-400/60 text-lg">↔</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[150px]">
+        <p class="text-text-primary text-sm">PostgreSQL</p>
+        <p class="text-text-muted text-xs mt-1">Drizzle ORM</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Middle: Pages + Routes ────────────────────────────── -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+    <!-- Frontend pages -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">Frontend Pages</p>
+      <div class="space-y-2">
+        {[
+          ['Service Catalog', 'Browse treatments & prices'],
+          ['Booking Page', 'Date / time selection'],
+          ['Admin Dashboard', 'Manage appointments'],
+        ].map(([page, desc]) => (
+          <div class="bg-base-700 border border-base-600 rounded-lg p-2">
+            <p class="text-text-primary text-xs">{page}</p>
+            <p class="text-text-muted text-xs">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- API Routes -->
+    <div class="border border-base-600/40 rounded-lg p-4">
+      <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">API Routes</p>
+      <div class="space-y-2">
+        {[
+          ['CRUD Routes', 'Services · bookings'],
+          ['Admin Routes', 'Protected endpoints'],
+          ['Availability', 'Schedule logic'],
+        ].map(([route, desc]) => (
+          <div class="bg-base-700 border border-base-600 rounded-lg p-2">
+            <p class="text-text-primary text-xs">{route}</p>
+            <p class="text-text-muted text-xs">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Arrow down ─────────────────────────────────────────── -->
+  <div class="flex justify-center text-accent-400/50 text-xl select-none" aria-hidden="true">
+    <span>↓</span>
+  </div>
+
+  <!-- ── External Integration ──────────────────────────────── -->
+  <div class="border border-base-600/40 rounded-lg p-4">
+    <p class="text-accent-400 text-xs uppercase tracking-wider font-medium mb-3">External Integration</p>
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="bg-base-700 border border-base-600 rounded-lg p-3 text-center min-w-[130px]">
+        <p class="text-text-primary text-sm">Booking Page</p>
+        <p class="text-text-muted text-xs mt-1">Admin-managed link</p>
+      </div>
+      <span class="text-accent-400/60">→</span>
+      <div class="bg-base-700 border border-accent-400/50 bg-accent-400/5 rounded-lg p-3 text-center min-w-[180px]">
+        <p class="text-text-primary text-sm">BookedBy Platform</p>
+        <p class="text-text-muted text-xs mt-1">Third-party · external redirect</p>
+      </div>
+      <div class="flex flex-col gap-1 ml-2">
+        <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">Payments</span>
+        <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">Confirmations</span>
+        <span class="bg-base-700 border border-base-600 rounded px-2 py-0.5 text-xs text-text-muted">Reminders</span>
+      </div>
+    </div>
+  </div>
+
+</div>

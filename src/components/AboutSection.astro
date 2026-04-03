@@ -1,0 +1,64 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const skills = [
+  'Multi-Agent Systems',
+  'RAG Pipelines',
+  'LLM Orchestration',
+  'Cloud Infrastructure',
+  'AI Enablement',
+];
+---
+
+<section id="about" class="py-24">
+  <div class="section-container">
+    <!-- Section heading -->
+    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">About</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-16">Who I Am</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-12 md:gap-16 items-start">
+      <!-- Photo -->
+      <div class="flex-shrink-0">
+        <div
+          class="w-64 h-64 rounded-lg border border-base-600/50 overflow-hidden bg-base-700/50 flex items-center justify-center"
+          id="photo-container"
+        >
+          <img
+            src={`${base}photo.jpg`}
+            alt="Neon Sapkota"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+          />
+          <span
+            id="photo-fallback"
+            class="hidden w-full h-full items-center justify-center text-text-muted font-mono text-sm"
+          >
+            Photo
+          </span>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="space-y-6">
+        <p class="font-sans text-text-muted text-base md:text-lg leading-relaxed">
+          I'm a Generative AI &amp; Cloud Engineer with 4+ years of experience building intelligent systems at scale. At Fannie Mae, I've led AI initiatives ranging from enterprise AI Gateway infrastructure to agentic text-to-SQL systems — translating cutting-edge research into production-grade tools used by thousands of employees.
+        </p>
+        <p class="font-sans text-text-muted text-base md:text-lg leading-relaxed">
+          When I'm not building AI systems, you'll find me on the soccer field or experimenting with the latest AI tools just for fun.
+        </p>
+
+        <!-- What I Do tags -->
+        <div class="pt-4">
+          <p class="font-mono text-text-subtle text-xs tracking-[2px] uppercase mb-4">What I Do</p>
+          <div class="flex flex-wrap gap-3">
+            {skills.map((skill) => (
+              <span class="inline-block px-3 py-1 text-xs font-mono text-accent-400 border border-accent-400/30 rounded-full bg-accent-500/5">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
