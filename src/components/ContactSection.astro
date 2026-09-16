@@ -1,66 +1,16 @@
 ---
-// No dynamic data needed
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-
-<section id="contact" class="py-24">
-  <div class="section-container">
-    <!-- Section heading -->
-    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">Contact</p>
-    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-6">Let's Connect</h2>
-    <p class="font-sans text-text-muted text-base md:text-lg leading-relaxed max-w-xl mb-16">
-      I'm always open to discussing new opportunities, interesting projects, or just talking tech.
-      Reach out and I'll get back to you promptly.
-    </p>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-2xl">
-      <!-- Left column: Email + Location -->
-      <div class="space-y-8">
-        <!-- Email -->
-        <div>
-          <p class="font-mono text-text-subtle text-xs uppercase tracking-[2px] mb-2">Email</p>
-          <a
-            href="mailto:neon.sapkota@icloud.com"
-            class="font-sans text-accent-400 hover:text-accent-500 transition-colors duration-200"
-          >
-            neon.sapkota@icloud.com
-          </a>
-        </div>
-
-        <!-- Location -->
-        <div>
-          <p class="font-mono text-text-subtle text-xs uppercase tracking-[2px] mb-2">Location</p>
-          <p class="font-sans text-text-muted">Washington, D.C. Metro Area</p>
-        </div>
-      </div>
-
-      <!-- Right column: GitHub + LinkedIn -->
-      <div class="space-y-8">
-        <!-- GitHub -->
-        <div>
-          <p class="font-mono text-text-subtle text-xs uppercase tracking-[2px] mb-2">GitHub</p>
-          <a
-            href="https://github.com/neonbuilds"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-sans text-accent-400 hover:text-accent-500 transition-colors duration-200"
-          >
-            github.com/neonbuilds
-          </a>
-        </div>
-
-        <!-- LinkedIn -->
-        <div>
-          <p class="font-mono text-text-subtle text-xs uppercase tracking-[2px] mb-2">LinkedIn</p>
-          <a
-            href="https://www.linkedin.com/in/nsapkota10/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-sans text-accent-400 hover:text-accent-500 transition-colors duration-200"
-          >
-            linkedin.com/in/nsapkota10
-          </a>
-        </div>
-      </div>
-    </div>
+<section id="contact" class="contact-section section-space">
+  <div class="section-container"><div class="section-kicker"><span>06 / YOUR TURN</span><span>LET'S MAKE SOMETHING USEFUL.</span></div>
+    <div class="contact-grid"><div><h2>Good systems start<br />with a <span>conversation.</span></h2><p>Have a platform to build, an interesting engineering problem, or a question about my work? I'd like to hear it.</p><a class="contact-email" href="mailto:neon.sapkota@icloud.com">neon.sapkota@icloud.com <span aria-hidden="true">↗</span></a><button type="button" class="copy-email" data-copy-email>Copy email address <span aria-hidden="true">⧉</span></button><span class="copy-status" data-copy-status role="status" aria-live="polite"></span></div><div class="contact-stamp"><span class="handwritten">From Arlington,<br />with curiosity.</span><span class="stamp-star" aria-hidden="true">✳</span><p>NEON SAPKOTA<br />ENGINEER / BUILDER / TINKERER</p></div></div>
+    <div class="contact-links"><a href="https://github.com/neonbuilds" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/nsapkota10/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`${base}resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé PDF ↗</a><a href="#main-content">Back to the top ↑</a></div>
   </div>
 </section>
+<script>
+  document.querySelector('[data-copy-email]')?.addEventListener('click', async () => {
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    try { await navigator.clipboard.writeText('neon.sapkota@icloud.com'); if (status) status.textContent = 'Copied. Talk soon!'; }
+    catch { if (status) status.textContent = 'Select the email address above to copy it, or click it to write to me.'; }
+  });
+</script>

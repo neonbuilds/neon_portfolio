@@ -1,0 +1,7 @@
+---
+interface Props { steps: { title: string; detail: string }[]; }
+const { steps } = Astro.props;
+---
+<ol class="grid md:grid-cols-3 gap-4 md:gap-8">
+  {steps.map((step, i) => <li class="relative border border-accent-400/20 bg-base-900/50 rounded-md p-5"><span class="eyebrow">0{i + 1}</span><h3 class="text-text-primary font-medium mt-4 mb-2">{step.title}</h3><p class="text-text-muted text-sm leading-relaxed">{step.detail}</p>{i < steps.length - 1 && <span class="hidden md:block absolute -right-6 top-1/2 text-accent-400" aria-hidden="true">→</span>}</li>)}
+</ol>

@@ -1,107 +1,16 @@
 ---
-const skillCategories = [
-  {
-    label: 'AI & Machine Learning',
-    skills: [
-      'LangChain',
-      'AWS Bedrock',
-      'Claude API',
-      'OpenAI API',
-      'Retrieval-Augmented Generation (RAG)',
-      'Vector Databases & Embeddings',
-      'Weaviate',
-      'Portkey AI Gateway',
-      'Multi-Agent Systems',
-      'Agentic AI Patterns',
-      'LLM Orchestration',
-      'Prompt Engineering',
-      'Responsible AI',
-      'Model Evaluation & Observability',
-      'DeepEval',
-      'Context Engineering',
-      'Google Cloud Vision',
-    ],
-  },
-  {
-    label: 'AI Tools',
-    skills: [
-      'Claude Code',
-      'Cursor',
-      'GitHub Copilot',
-      'ChatGPT',
-      'Gemini',
-      'v0',
-      'Replit Agent',
-    ],
-  },
-  {
-    label: 'Cloud & Infrastructure',
-    skills: [
-      'AWS (S3, Lambda, DynamoDB, RDS, EC2, Redshift, Glue, Step Functions, EKS, ECS, CloudWatch, Bedrock)',
-      'Terraform',
-      'Docker',
-      'Kubernetes',
-      'GitLab CI/CD',
-      'Jenkins',
-      'Splunk',
-      'GitHub Actions',
-    ],
-  },
-  {
-    label: 'Programming & Scripting',
-    skills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Java', 'Go'],
-  },
-  {
-    label: 'Databases & Data Systems',
-    skills: [
-      'PostgreSQL',
-      'DynamoDB',
-      'Data Modeling',
-      'Performance Optimization',
-      'Materialized Views',
-    ],
-  },
-  {
-    label: 'Web & API Development',
-    skills: [
-      'REST APIs',
-      'Stripe API',
-      'Google Maps API',
-      'OAuth (Gmail/Outlook)',
-      'Webhooks',
-      'n8n',
-      'Zapier',
-      'Server-Sent Events (SSE)',
-    ],
-  },
-  {
-    label: 'Collaboration & Tools',
-    skills: ['Jira', 'Confluence', 'Git', 'Figma', 'Notion', 'Slack', 'Agile/Scrum'],
-  },
+const categories = [
+  { label: 'Enterprise AI & context', description: 'Connect models, tools, and internal knowledge.', skills: ['MCP servers', 'Portkey', 'LiteLLM', 'AWS Bedrock', 'Claude API', 'OpenAI API', 'LangChain', 'Agentic workflows', 'Tool use', 'RAG'] },
+  { label: 'Governance & observability', description: 'Evaluate behavior and understand how systems are used.', skills: ['RBAC', 'DeepEval', 'AI guardrails', 'Output validation', 'OpenTelemetry', 'CloudWatch', 'Splunk', 'Cost & token monitoring'] },
+  { label: 'Backend & integrations', description: 'Build the services behind AI-powered workflows.', skills: ['Python', 'TypeScript', 'SQL', 'REST APIs', 'PostgreSQL', 'OAuth', 'Webhooks', 'BullMQ', 'Prisma'] },
+  { label: 'Cloud & operations', description: 'Deploy, measure, and maintain shared infrastructure.', skills: ['AWS', 'Google Cloud', 'Kubernetes', 'Docker', 'Terraform', 'Helm', 'GitLab CI/CD', 'GitHub Actions', 'Load testing', 'NixOS', 'k3s'] },
+  { label: 'Developer tools & adoption', description: 'Bring AI into the tools and practices teams use every day.', skills: ['Claude Code', 'Claude Cowork', 'OpenAI Codex', 'GitHub Copilot', 'Agent skills', 'CLI onboarding', 'Technical documentation', 'Workshops'] },
+  { label: 'Application development', description: 'Carry integrations through to useful product experiences.', skills: ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'n8n', 'Server-Sent Events', 'Supabase'] },
 ];
 ---
-
-<section id="skills" class="py-24">
+<section id="skills" class="toolbox-section section-space">
   <div class="section-container">
-    <!-- Section heading -->
-    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">Skills</p>
-    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-16">What I Work With</h2>
-
-    <div class="space-y-10">
-      {skillCategories.map((category) => (
-        <div>
-          <p class="font-mono text-accent-400 text-xs uppercase tracking-[2px] mb-4 pb-2 border-b border-base-600/50">
-            {category.label}
-          </p>
-          <div class="flex flex-wrap gap-2">
-            {category.skills.map((skill) => (
-              <span class="inline-block px-3 py-1.5 text-sm font-sans text-text-muted border border-base-600 rounded-md bg-base-700/30 hover:border-accent-400/30 transition-colors duration-200 cursor-default">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+    <div class="section-kicker"><span>05 / THE TOOLBOX</span><span>OPEN A DRAWER.</span></div>
+    <div class="toolbox-grid"><div><h2 class="section-heading">The tools change.<br />The curiosity stays.</h2><p>Here's what I reach for across models, services, infrastructure, and the interfaces that connect them.</p></div><div class="tool-drawers">{categories.map((category, i) => <details class="tool-drawer"><summary><span class="drawer-index">0{i + 1}</span><span>{category.label}</span><span class="drawer-handle" aria-hidden="true">↳</span></summary><div><p>{category.description}</p><div class="flex flex-wrap gap-2">{category.skills.map(skill => <span class="tech-tag">{skill}</span>)}</div></div></details>)}</div></div>
   </div>
 </section>

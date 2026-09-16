@@ -1,0 +1,56 @@
+.project-records { min-width: 0; width: 100%; max-width: 570px; justify-self: center; }
+.record-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; padding-right: .5rem; }
+.record-heading > span:first-child { font: 9px 'IBM Plex Mono', monospace; letter-spacing: .07em; color: rgb(var(--muted)); }
+.record-heading .handwritten { color: rgb(var(--accent)); transform: rotate(6deg); font-size: 1.65rem; }
+.record-art { display: block; position: relative; width: 100%; aspect-ratio: 1.35; margin-bottom: 1.8rem; isolation: isolate; }
+.record-blue { --sleeve: #2f47e3; --sleeve-ink: #fdfcf6; --label: #d6f779; }
+.record-lime { --sleeve: #d6f779; --sleeve-ink: #232922; --label: #c6ceff; }
+.record-peach { --sleeve: #f1b793; --sleeve-ink: #392d26; --label: #d6f779; }
+.record-back-sleeve { position: absolute; top: 4%; left: 5%; width: 73%; height: 94%; border: 1px solid rgb(var(--line)); background: rgb(var(--surface-deep)); transform: rotate(3deg); box-shadow: 2px 3px 0 rgb(var(--line) / .45); }
+.record-sleeve { display: flex; flex-direction: column; position: absolute; inset: 2% auto auto 2%; width: 75%; height: 96%; padding: 1.4rem; background: var(--sleeve); color: var(--sleeve-ink); border: 1px solid #232922; box-shadow: 3px 5px 0 #23292226; transform: rotate(-5deg); overflow: hidden; transition: transform .3s; }
+.sleeve-top { display: flex; justify-content: space-between; gap: .5rem; font: 8px 'IBM Plex Mono', monospace; letter-spacing: .06em; position: relative; z-index: 1; }
+.sleeve-title { font: 600 clamp(45px, 4.9vw, 70px)/.94 'Space Grotesk', sans-serif; letter-spacing: -.075em; margin-top: 1.5rem; position: relative; z-index: 1; }
+.sleeve-title span { display: block; }
+.sleeve-bottom { display: flex; flex-direction: column; margin-top: auto; border-top: 1px solid currentColor; padding-top: .6rem; position: relative; z-index: 1; }
+.sleeve-bottom strong { font: 500 clamp(30px, 3.5vw, 46px)/1 'Space Grotesk', sans-serif; letter-spacing: -.065em; }
+.sleeve-bottom > span { font: 8px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; margin-top: .4rem; }
+.sleeve-orbit { position: absolute; width: 72%; aspect-ratio: 1; right: -30%; bottom: -2%; opacity: .25; }
+.sleeve-orbit span { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; }
+.sleeve-orbit span:nth-child(2) { inset: 10%; }.sleeve-orbit span:nth-child(3) { inset: 20%; }.sleeve-orbit span:nth-child(4) { inset: 30%; }
+.vinyl { position: absolute; right: 0; top: 5%; width: 68%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle at center, transparent 0 2px, #fff1 2.5px 3px, transparent 3.5px 6px), conic-gradient(from -35deg, #171a18, #383e37 11%, #171a18 22% 45%, #45483d 54%, #171a18 66% 92%, #171a18); border: 2px solid #161b16; box-shadow: 5px 8px 10px #10151022; display: grid; place-items: center; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.vinyl::after { content: ''; width: 7px; height: 7px; position: absolute; top: calc(50% - 3.5px); left: calc(50% - 3.5px); border-radius: 50%; background: #171a18; border: 1px solid #171a1855; }
+.vinyl-label { width: 40%; height: 40%; background: var(--label); color: #232922; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(16deg); }
+.vinyl-label > span { font: 6px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.vinyl-label .signature-mark { width: 53%; height: 45%; }
+.record-sticker { position: absolute; bottom: 4%; right: 6%; background: var(--label); color: #232922; border: 1px solid #232922; border-radius: 50%; width: 94px; height: 94px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; text-align: center; transform: rotate(9deg); box-shadow: 2px 3px 0 #23292222; }
+.record-art:hover .vinyl, .record-art:focus-visible .vinyl { transform: translateX(6px) rotate(28deg); }
+.record-art:hover .record-sleeve, .record-art:focus-visible .record-sleeve { transform: rotate(-7deg) translateY(-3px); }
+.record-caption { padding: .3rem 0 0; min-height: 122px; }
+.record-organization { font: 8px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; color: rgb(var(--muted)); margin-bottom: .6rem; }
+.record-caption > a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.record-caption h2 { font: 600 22px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
+.record-caption > a > span { color: rgb(var(--accent)); font-size: 25px; }
+.record-caption > a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.record-description { font-size: 11px; line-height: 1.8; color: rgb(var(--muted)); max-width: 440px; margin-top: .6rem; }
+.record-controls { display: flex; align-items: center; gap: .7rem; border-top: 1px solid rgb(var(--line)); padding-top: 1rem; margin-top: .6rem; }
+.record-tabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; gap: .35rem; }
+.record-tabs button { display: flex; align-items: center; gap: .55rem; border: 1px solid transparent; border-radius: 2px; min-height: 44px; padding: .5rem .55rem; font: 9px 'IBM Plex Mono', monospace; text-align: left; transition: background .15s; }
+.record-tabs button > span:first-child { color: rgb(var(--muted)); font-size: 8px; }
+.record-tabs button[aria-selected='true'] { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+.record-tabs button[aria-selected='true'] > span:first-child { color: inherit; opacity: .75; }
+.record-tabs button:hover { border-color: rgb(var(--ink)); }
+.record-next { width: 44px; height: 44px; border: 1px solid rgb(var(--ink)); border-radius: 50%; display: grid; place-items: center; font-size: 24px; transition: background .15s, transform .15s; }
+.record-next:hover { background: var(--lime); color: #232922; transform: translateX(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .record-panel:not([hidden]) .record-sleeve { animation: sleeve-in .35s ease-out backwards; }
+  .record-panel:not([hidden]) .vinyl { animation: record-in .45s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes sleeve-in { from { transform: translateY(10px) rotate(-1deg); opacity: .5; } to { transform: rotate(-5deg); opacity: 1; } }
+  @keyframes record-in { from { transform: translateX(-25px) rotate(-35deg); } to { transform: translateX(0) rotate(0); } }
+}
+@media (max-width: 1100px) and (min-width: 1000px) {
+  .record-sleeve { padding: 1rem; }.sleeve-title { font-size: 49px; margin-top: 1rem; }.record-sticker { width: 76px; height: 76px; font-size: 1.2rem; }.record-tabs button { padding: .4rem; gap: .3rem; font-size: 8px; }.record-caption h2 { font-size: 20px; }
+}
+@media (max-width: 999px) { .sleeve-title { font-size: 70px; } }
+@media (max-width: 639px) {
+  .record-heading { margin-bottom: 1rem; }.record-heading > span:first-child { font-size: 8px; }.record-heading .handwritten { font-size: 1.5rem; }.record-sleeve { padding: 1rem; }.sleeve-title { font-size: clamp(36px, 10.5vw, 65px); margin-top: 1rem; }.sleeve-top { font-size: 6px; }.sleeve-bottom strong { font-size: 30px; }.sleeve-bottom > span { font-size: 6px; }.record-sticker { width: 72px; height: 72px; font-size: 1.15rem; right: 3%; }.vinyl-label > span { font-size: 4px; }.record-art { margin-bottom: 1.1rem; }.record-caption { min-height: 130px; }.record-caption h2 { font-size: 21px; }.record-description { font-size: 11px; }.record-tabs button { padding: .5rem .4rem; gap: .3rem; font-size: 8px; }.record-tabs button > span:first-child { display: none; }.record-controls { gap: .6rem; }.record-next { width: 40px; height: 40px; }
+}

@@ -1,0 +1,12 @@
+---
+import { projects } from '../../data/projects';
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+import SystemFlow from '../../components/diagrams/SystemFlow.astro';
+export function getStaticPaths() {
+  return projects.filter(project => project.flow).map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<ProjectCaseStudy project={project}>
+  <SystemFlow slot="diagram" steps={project.flow!} />
+</ProjectCaseStudy>

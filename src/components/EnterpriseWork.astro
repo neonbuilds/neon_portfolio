@@ -1,0 +1,20 @@
+---
+import { enterpriseProjects } from '../data/enterprise-work';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const headlines = ['One gateway. Half a million requests a day.', 'Giving Copilot some company context.', 'An expert in the loop. Half the inference cost.'];
+const captions = ['Shared model access · Kubernetes · Developer tooling', 'MCP · Evaluation · Access controls', 'Human review · Batch inference · Cost optimization'];
+---
+<section id="enterprise-work" class="work-section section-space">
+  <div class="section-container">
+    <div class="section-kicker"><span>01 / THE DAY JOB</span><span>SELECTED WORK, 2023—NOW</span></div>
+    <div class="work-introduction"><h2 class="section-heading">Big systems.<br /><span class="outlined-word">Real people.</span></h2><div><p>These are the platforms I've helped build, operate, and put in people's hands.</p><p class="handwritten">The interesting part is in the connections.</p></div></div>
+    <div class="work-index">{enterpriseProjects.map((project, i) => (
+      <a href={`${base}projects/${project.slug}`} class="work-entry">
+        <span class="work-number">0{i + 1}</span>
+        <div class="work-entry-copy"><p class="work-company">{project.organization}</p><h3>{headlines[i]}</h3><p class="work-caption">{captions[i]}</p></div>
+        <div class={`work-seal work-seal-${i}`} aria-hidden="true">{i === 0 ? <><strong>500K</strong><span>REQUESTS / DAY</span></> : i === 1 ? <><strong>↔</strong><span>CONTEXT CONNECTED</span></> : <><strong>50%</strong><span>LOWER TOKEN COST</span></>}</div>
+        <span class="work-open" aria-hidden="true">↗</span>
+      </a>
+    ))}</div>
+  </div>
+</section>

@@ -1,64 +1,42 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-
-const skills = [
-  'Multi-Agent Systems',
-  'RAG Pipelines',
-  'LLM Orchestration',
-  'Cloud Infrastructure',
-  'AI Enablement',
-];
 ---
-
-<section id="about" class="py-24">
+<section id="about" class="about-section section-space">
   <div class="section-container">
-    <!-- Section heading -->
-    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">About</p>
-    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-16">Who I Am</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-12 md:gap-16 items-start">
-      <!-- Photo -->
-      <div class="flex-shrink-0">
-        <div
-          class="w-64 h-64 rounded-lg border border-base-600/50 overflow-hidden bg-base-700/50 flex items-center justify-center"
-          id="photo-container"
-        >
-          <img
-            src={`${base}photo.jpg`}
-            alt="Neon Sapkota"
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
-          />
-          <span
-            id="photo-fallback"
-            class="hidden w-full h-full items-center justify-center text-text-muted font-mono text-sm"
-          >
-            Photo
-          </span>
-        </div>
+    <div class="section-kicker"><span>03 / THE PERSON BEHIND THE COMMITS</span><span>HELLO AGAIN.</span></div>
+    <div class="about-grid">
+      <div class="photo-stack">
+        <span class="photo-tape" aria-hidden="true"></span>
+        <button type="button" class="photo-card" data-flip-photo aria-pressed="false" aria-label="Flip Neon's photo card">
+          <span class="photo-inner"><span class="photo-front"><img src={`${base}photo.jpg`} alt="Neon Sapkota" width="440" height="440" loading="lazy" /><span class="handwritten">Neon. Usually building something.</span></span><span class="photo-back" aria-hidden="true"><span class="photo-back-star">✳</span><strong>A few things<br />about me.</strong><span>Based in Arlington, Virginia.</span><span>NixOS &amp; k3s at home.</span><span>Soccer when I'm away from the keyboard.</span><span class="handwritten">Still curious. Always.</span></span></span>
+        </button>
+        <p class="handwritten photo-instruction">Go on, give it a flip ↟</p>
       </div>
-
-      <!-- Bio -->
-      <div class="space-y-6">
-        <p class="font-sans text-text-muted text-base md:text-lg leading-relaxed">
-          I'm a Generative AI &amp; Cloud Engineer with 4+ years of experience building intelligent systems at scale. At Fannie Mae, I've led AI initiatives ranging from enterprise AI Gateway infrastructure to agentic text-to-SQL systems — translating cutting-edge research into production-grade tools used by thousands of employees.
-        </p>
-        <p class="font-sans text-text-muted text-base md:text-lg leading-relaxed">
-          When I'm not building AI systems, you'll find me on the soccer field or experimenting with the latest AI tools just for fun.
-        </p>
-
-        <!-- What I Do tags -->
-        <div class="pt-4">
-          <p class="font-mono text-text-subtle text-xs tracking-[2px] uppercase mb-4">What I Do</p>
-          <div class="flex flex-wrap gap-3">
-            {skills.map((skill) => (
-              <span class="inline-block px-3 py-1 text-xs font-mono text-accent-400 border border-accent-400/30 rounded-full bg-accent-500/5">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div class="about-copy"><h2 class="section-heading">I like knowing<br />how things connect.</h2><p>That's taken me from testing Alexa devices at Amazon to building enterprise AI at Fannie Mae, and now leading a four-engineer pod at Accenture Federal Services.</p><p>Most days, I'm working on the parts between a model and a useful tool: gateways, context, access, deployment, and all the little things that keep a system working after people start using it.</p><p>At home, that curiosity turns into side projects and a NixOS homelab. And sometimes, I close the laptop and play soccer.</p>
+        <div class="soccer-widget"><div><p class="soccer-title">A quick touch of grass.</p><p class="soccer-hint">Give the ball a kick.</p><p class="soccer-score" data-soccer-score role="status" aria-live="polite">0 touches</p></div><div class="soccer-pitch"><span class="pitch-circle" aria-hidden="true"></span><button type="button" class="soccer-ball" data-kick-ball aria-label="Kick the soccer ball"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#f8f7ef" stroke="#232922" stroke-width="2"/><path d="m30 19 11 8-4 13H23l-4-13zM10 11l8 3 1 13-11 7-6-5m48-18-8 3-1 13 11 7 6-5M12 48l11-8 7 8-3 11m21-11-11-8-7 8 3 11M20 4l10 5 10-5" fill="#232922"/><path d="M18 14l12 5 12-5M8 34l4 14m40-14-4 14M30 9v10" fill="none" stroke="#232922" stroke-width="1.5"/></svg></button></div><button type="button" class="soccer-reset" data-reset-ball aria-label="Reset soccer touch count">↺</button></div>
       </div>
     </div>
   </div>
 </section>
+<script>
+  const photo = document.querySelector<HTMLButtonElement>('[data-flip-photo]');
+  photo?.addEventListener('click', () => {
+    const flipped = photo.getAttribute('aria-pressed') !== 'true';
+    photo.setAttribute('aria-pressed', String(flipped));
+    photo.querySelector('.photo-front')?.setAttribute('aria-hidden', String(flipped));
+    photo.querySelector('.photo-back')?.setAttribute('aria-hidden', String(!flipped));
+  });
+  const ball = document.querySelector<HTMLButtonElement>('[data-kick-ball]');
+  const score = document.querySelector<HTMLElement>('[data-soccer-score]');
+  let touches = 0;
+  let bounce: Animation | undefined;
+  ball?.addEventListener('click', () => {
+    touches++;
+    if (score) score.textContent = `${touches} ${touches === 1 ? 'touch' : 'touches'}${touches >= 10 ? '. Nice footwork!' : ''}`;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bounce?.cancel();
+      bounce = ball.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: 'translateY(-55px) rotate(95deg)', offset: .45 }, { transform: 'translateY(0) rotate(180deg)' }], { duration: 650, easing: 'cubic-bezier(.25,.6,.5,1)' });
+    }
+  });
+  document.querySelector('[data-reset-ball]')?.addEventListener('click', () => { touches = 0; bounce?.cancel(); if (score) score.textContent = '0 touches'; });
+</script>

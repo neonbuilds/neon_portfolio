@@ -1,8 +1,19 @@
+import { enterpriseProjects } from './enterprise-work';
+
 export interface Project {
   slug: string;
   name: string;
   shortDescription: string;
   overview: string;
+  enterprise?: boolean;
+  organization?: string;
+  role?: string;
+  period?: string;
+  ownership?: string;
+  metrics?: { value: string; label: string }[];
+  decisions?: { title: string; description: string }[];
+  flow?: { title: string; detail: string }[];
+  operations?: string;
   techStack: {
     frontend: string[];
     backend: string[];
@@ -16,13 +27,14 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  ...enterpriseProjects,
   {
     slug: 'outbound-ai',
     name: 'Multi-Agent AI Outreach System',
     shortDescription:
       'Full-stack multi-agent AI system for automated email outreach, research, and response classification.',
     overview:
-      'A production-grade outbound sales automation platform that orchestrates three specialized AI agents — a Research Agent, an Outreach Agent, and a Response Classification Agent — to handle the full email outreach lifecycle. Built on BullMQ for reliable background job processing with seven concurrent worker queues, the system integrates Gmail and Outlook OAuth to send and receive emails directly from real accounts. Seventeen REST API endpoints power the frontend dashboard, with Prisma managing all data models for contacts, campaigns, sequences, and AI-generated insights.',
+      'An independent engineering project that connects three specialized AI agents with real application workflows: research, outreach, and reply classification. Seven BullMQ workers handle background processing, while Gmail and Outlook OAuth integrations connect email accounts. Seventeen REST API endpoints support the dashboard, with Prisma managing relational data for campaigns, contacts, sequences, and AI-generated results.',
     techStack: {
       frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       backend: ['Node.js', 'BullMQ', 'Prisma', '17 API Endpoints'],
@@ -31,12 +43,11 @@ export const projects: Project[] = [
     },
     features: [
       'Three specialized AI agents — Research, Outreach, and Response Classification — each with distinct prompts and tool access, orchestrated via a central coordinator.',
-      'Seven BullMQ worker queues handling email sending, reply monitoring, contact enrichment, sequence scheduling, and AI inference jobs with retry and dead-letter logic.',
+      'Seven BullMQ worker queues handling email sending, reply monitoring, contact enrichment, sequence scheduling, and AI inference jobs, with retries and exponential backoff.',
       'Seventeen REST API endpoints covering campaign CRUD, sequence management, contact import/export, analytics aggregation, and OAuth token refresh.',
-      'Gmail and Outlook OAuth integrations enabling outreach from authentic sender accounts with full MIME support, threading, and read-receipt tracking.',
-      'Prisma ORM with a relational schema modelling contacts, campaigns, sequences, email events, and AI classification results with full audit trails.',
+      'Gmail and Outlook OAuth authorization-code flows, AES-256-GCM encrypted token storage, and automatic access-token refresh for connected email accounts.',
+      'Prisma ORM with a relational schema modelling contacts, campaigns, sequences, email events, and AI classification results.',
     ],
-    github: 'https://github.com/neonbuilds',
     order: 1,
   },
   {
@@ -76,7 +87,7 @@ export const projects: Project[] = [
     },
     features: [
       'Real-time AI conversation practice streamed token-by-token over Server-Sent Events, giving learners instant feedback without full round-trip latency.',
-      'SM-2 spaced repetition algorithm schedules vocabulary reviews at scientifically optimal intervals, adapting to each learner\'s recall performance across sessions.',
+      'SM-2 spaced repetition schedules vocabulary reviews at intervals that adapt to each learner\'s recall performance across sessions.',
       'AI-generated personalized learning plans that assess current proficiency and build a structured curriculum tailored to the learner\'s target language and goals.',
       'Web Speech API integration for voice input and text-to-speech output, enabling hands-free speaking and pronunciation practice directly in the browser.',
     ],
@@ -99,7 +110,7 @@ export const projects: Project[] = [
     features: [
       'Camera-based menu scanning pipeline: Google Cloud Vision OCR → Claude AI parsing → Nutritionix lookup with AI estimation fallback — delivering calorie and macro breakdowns from a single photo.',
       'Four Supabase Edge Functions orchestrating scan processing, restaurant search, menu browsing, and subscription verification across multiple third-party APIs.',
-      '8-table PostgreSQL schema with Row Level Security policies, tracking users, scans, scan items, restaurants, menu items, meal logs, subscriptions, and favorites.',
+      'PostgreSQL schema with Row Level Security policies for user data, scans, menu items, meal logs, subscriptions, and favorites.',
       'Daily nutrition tracking with macro progress visualization, customizable calorie targets, and meal logging across breakfast, lunch, dinner, and snacks.',
       'Freemium subscription model with RevenueCat — free tier (3 scans/day, calories only) and premium tier (unlimited scans, full macros, allergen warnings).',
     ],
@@ -126,6 +137,25 @@ export const projects: Project[] = [
     ],
     github: 'https://github.com/neonbuilds/A1Brows',
     order: 5,
+  },
+  {
+    slug: 'ai-homelab',
+    name: 'Declarative AI Homelab',
+    shortDescription: 'A NixOS and k3s cluster for local LLMs, managed as code with reproducible configuration and atomic rollback.',
+    overview: 'I built a homelab cluster running NixOS and k3s, with local LLMs served from a laptop GPU node. A Nix flake defines the cluster, tooling, and manifests so the environment can be reproduced from code. The project gives me a hands-on environment for exploring local inference and declarative infrastructure.',
+    techStack: { frontend: [], backend: ['Local LLM Serving'], ai: ['Local Models'], infrastructure: ['NixOS', 'k3s', 'Nix Flakes', 'GPU Node'] },
+    features: [
+      'Defined the cluster, tooling, and manifests through a Nix flake for reproducible configuration.',
+      'Served local LLMs from a laptop GPU node in the NixOS and k3s environment.',
+      'Managed system changes through declarative rebuilds with atomic rollback to the last known-good generation.',
+    ],
+    flow: [
+      { title: 'Declarative configuration', detail: 'A Nix flake defines the systems, tooling, and manifests.' },
+      { title: 'NixOS & k3s', detail: 'The cluster environment is managed through configuration and rebuilds.' },
+      { title: 'Local inference', detail: 'Local LLMs are served from the laptop GPU node.' },
+    ],
+    operations: 'System changes can be rolled back to a previous generation when a rebuild introduces a problem.',
+    order: 0,
   },
 ];
 

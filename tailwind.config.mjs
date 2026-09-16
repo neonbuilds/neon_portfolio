@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: { 900: '#0d1017', 800: '#111318', 700: '#151920', 600: '#1e2330' },
-        accent: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb' },
-        text: { primary: '#e8e8e8', muted: '#888888', subtle: '#555555' },
+        base: { 900: 'rgb(var(--surface-deep) / <alpha-value>)', 800: 'rgb(var(--paper) / <alpha-value>)', 700: 'rgb(var(--surface) / <alpha-value>)', 600: 'rgb(var(--line) / <alpha-value>)' },
+        accent: { 300: 'rgb(var(--accent-hover) / <alpha-value>)', 400: 'rgb(var(--accent) / <alpha-value>)', 500: 'rgb(var(--accent) / <alpha-value>)', 600: 'rgb(var(--accent) / <alpha-value>)' },
+        text: { primary: 'rgb(var(--ink) / <alpha-value>)', muted: 'rgb(var(--muted) / <alpha-value>)', subtle: 'rgb(var(--muted) / <alpha-value>)' },
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['Source Sans 3', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        serif: ['"Space Grotesk"', 'Arial', 'sans-serif'],
+        sans: ['Manrope', 'Arial', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
     },
   },

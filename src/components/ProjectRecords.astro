@@ -1,0 +1,41 @@
+---
+import SignatureMark from './SignatureMark.astro';
+import '../styles/project-records.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const records = [
+  { slug: 'enterprise-ai-gateway', tab: 'The gateway', color: 'blue', organization: 'Accenture Federal Services', lines: ['AI,', 'at work.'], metric: '500K', unit: 'requests / day', title: 'Enterprise AI, at scale.', description: 'A shared gateway across AWS and Google Cloud. Built for the people using AI every day.' },
+  { slug: 'enterprise-mcp-governance', tab: 'The context', color: 'lime', organization: 'Fannie Mae', lines: ['A little', 'context.'], metric: 'MCP', unit: 'for internal knowledge', title: 'Give Copilot the company context.', description: 'Connecting developers to internal AI knowledge, alongside evaluation, access controls, and gateway operations.' },
+  { slug: 'ai-homelab', tab: 'The homelab', color: 'peach', organization: 'An after-hours experiment', lines: ['Local.', 'By design.'], metric: 'NixOS', unit: '+ k3s + a little curiosity', title: 'My other computer(s).', description: 'Local models, a laptop GPU, and a cluster I can rebuild from code. This one lives at home.' },
+];
+---
+<section class="project-records" data-project-records aria-label="Browse selected projects">
+  <div class="record-heading"><span>SELECTED WORK / VOL. 01</span><span class="handwritten">In rotation.</span></div>
+  <div class="record-panels">
+    {records.map((record, i) => (
+      <div id={`record-panel-${i}`} class={`record-panel record-${record.color}`} data-record-panel={i} role="tabpanel" aria-labelledby={`record-tab-${i}`} tabindex="0" hidden={i !== 0}>
+        <a class="record-art" href={`${base}projects/${record.slug}`} aria-label={`Read ${record.title}`}>
+          <div class="record-back-sleeve" aria-hidden="true"></div>
+          <div class="vinyl" aria-hidden="true"><div class="vinyl-label"><span>NEON SAPKOTA</span><SignatureMark /><span>SIDE {String(i + 1).padStart(2, '0')}</span></div></div>
+          <div class="record-sleeve">
+            <div class="sleeve-top"><span>NS / 0{i + 1}</span><span>BUILD NOTES ↗</span></div>
+            <p class="sleeve-title">{record.lines.map(line => <span>{line}</span>)}</p>
+            <div class="sleeve-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="sleeve-bottom"><strong>{record.metric}</strong><span>{record.unit}</span></div>
+          </div>
+          <span class="record-sticker handwritten" aria-hidden="true">Made to<br />be used.</span>
+        </a>
+        <div class="record-caption"><p class="record-organization">{record.organization}</p><a href={`${base}projects/${record.slug}`}><h2>{record.title}</h2><span aria-hidden="true">↗</span></a><p class="record-description">{record.description}</p></div>
+      </div>
+    ))}
+  </div>
+  <div class="record-controls">
+    <div class="record-tabs" role="tablist" aria-label="Choose a project">
+      {records.map((record, i) => <button type="button" id={`record-tab-${i}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`record-panel-${i}`} tabindex={i === 0 ? '0' : '-1'} data-record-tab={i}><span>0{i + 1}</span><span>{record.tab}</span></button>)}
+    </div>
+    <button type="button" class="record-next" data-record-next aria-label="Next project"><span aria-hidden="true">→</span></button>
+  </div>
+  <p class="sr-only" data-record-status role="status" aria-live="polite"></p>
+</section>
+<script>
+  import '../scripts/project-records';
+</script>

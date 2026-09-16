@@ -1,0 +1,12 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+<div class={`project-glyph glyph-${slug}`} aria-hidden="true">
+  {slug === 'outbound-ai' && <svg viewBox="0 0 320 130"><path d="M65 65 H255" class="glyph-line" />{[[65,'R'],[160,'W'],[255,'C']].map(([x,label]) => <g><circle cx={x} cy="65" r="29" class="glyph-fill" /><text x={x} y="72" text-anchor="middle">{label}</text></g>)}<path d="m109 59 8 6-8 6m87-12 8 6-8 6" class="glyph-line" /></svg>}
+  {slug === 'chat-platform' && <svg viewBox="0 0 320 130"><path d="M55 20 H211 V75 H115 L95 94 V75 H55 Z" class="glyph-fill" /><path d="M155 85 H245 V50 H267 V105 H230 L247 119 H202 L188 105 H155 Z" class="glyph-outline" /><circle cx="99" cy="48" r="4"/><circle cx="130" cy="48" r="4"/><circle cx="161" cy="48" r="4"/></svg>}
+  {slug === 'linguai' && <div class="language-glyph"><span>hello.</span><span>hola.</span><span>bonjour.</span></div>}
+  {slug === 'nutriscan' && <svg viewBox="0 0 320 130"><path d="M64 35 V20 H94 M226 20 H256 V35 M64 95 V110 H94 M226 110 H256 V95" class="glyph-line"/><path d="M107 36 H205 M107 51 H184 M107 66 H195" class="glyph-line"/><rect x="105" y="82" width="29" height="13" class="glyph-fill"/><rect x="145" y="82" width="29" height="13" class="glyph-fill"/><rect x="185" y="82" width="29" height="13" class="glyph-fill"/></svg>}
+  {slug === 'web-applications' && <svg viewBox="0 0 320 130"><rect x="84" y="15" width="170" height="91" rx="3" class="glyph-outline"/><rect x="58" y="31" width="170" height="91" rx="3" class="glyph-fill"/><path d="M58 51 H228 M74 42 H94 M79 71 H152 M79 85 H174 M79 99 H127" class="glyph-line"/></svg>}
+  {slug === 'ai-homelab' && <svg viewBox="0 0 320 130">{[24,57,90].map(y => <g><rect x="65" y={y} width="190" height="24" rx="3" class="glyph-fill"/><circle cx="83" cy={y+12} r="3"/><path d={`M105 ${y+12} H158 M214 ${y+8} v8 M222 ${y+8} v8 M230 ${y+8} v8`} class="glyph-line"/></g>)}</svg>}
+</div>

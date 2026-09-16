@@ -1,33 +1,24 @@
 ---
 import { projects } from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
-
-const sorted = [...projects].sort((a, b) => a.order - b.order);
-
-function flatStack(p: typeof projects[0]): string[] {
-  return [
-    ...p.techStack.frontend.slice(0, 2),
-    ...p.techStack.backend.slice(0, 1),
-    ...p.techStack.ai.slice(0, 1),
-  ];
-}
+const independent = projects.filter(p => !p.enterprise).sort((a, b) => a.order - b.order);
 ---
-
-<section id="projects" class="py-24">
+<section id="projects" class="projects-section section-space">
   <div class="section-container">
-    <!-- Section heading -->
-    <p class="font-mono text-accent-400 text-xs tracking-[3px] uppercase mb-3">Projects</p>
-    <h2 class="font-serif text-4xl md:text-5xl text-text-primary mb-16">What I've Built</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {sorted.map((project) => (
-        <ProjectCard
-          slug={project.slug}
-          name={project.name}
-          shortDescription={project.shortDescription}
-          techStack={flatStack(project)}
-        />
-      ))}
-    </div>
+    <div class="section-kicker"><span>02 / THE SIDE QUESTS</span><span>PERSONAL BUILDS &amp; EXPERIMENTS</span></div>
+    <div class="projects-heading"><h2 class="section-heading">Curiosity has<br />a few open tabs.</h2><p>Agents, language learning, local models, and a few things that just needed building.</p></div>
+    <div class="project-toolbar"><div class="project-filters" role="group" aria-label="Filter independent projects"><button type="button" data-project-filter="all" aria-pressed="true">Everything <span>06</span></button><button type="button" data-project-filter="ai" aria-pressed="false">AI apps</button><button type="button" data-project-filter="infrastructure" aria-pressed="false">Infrastructure</button><button type="button" data-project-filter="web" aria-pressed="false">Web</button></div><p class="project-count" data-project-count role="status" aria-live="polite">6 projects</p></div>
+    <div class="project-files">{independent.map(project => <ProjectCard project={project} />)}</div>
   </div>
 </section>
+<script>
+  const controls = [...document.querySelectorAll<HTMLButtonElement>('[data-project-filter]')];
+  const projects = [...document.querySelectorAll<HTMLElement>('[data-project-category]')];
+  controls.forEach(button => button.addEventListener('click', () => {
+    const selected = button.dataset.projectFilter;
+    controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    projects.forEach(project => { project.hidden = selected !== 'all' && project.dataset.projectCategory !== selected; });
+    const count = projects.filter(project => !project.hidden).length;
+    document.querySelector<HTMLElement>('[data-project-count]')!.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
+  }));
+</script>
